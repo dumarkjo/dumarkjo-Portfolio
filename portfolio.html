@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark John Dela Cruz – Freelance Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1f38;
+      --blue: #1a3a6b;
+      --accent: #2e7cf6;
+      --gold: #f0a500;
+      --light: #f5f7fb;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --border: #e2e8f0;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem; color: var(--navy); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #1a62d4; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center;
+      padding: 80px 5% 60px;
+      background: linear-gradient(135deg, #0f1f38 0%, #1a3a6b 55%, #1e4d9b 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(46,124,246,0.18) 0%, transparent 65%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(240,165,0,0.15);
+      color: var(--gold); border: 1px solid rgba(240,165,0,0.35);
+      padding: 0.3rem 0.9rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: #fff; line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: #7ab4ff; }
+    .hero p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.05rem; max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.75rem 1.6rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: all 0.2s; border: 2px solid transparent;
+    }
+    .btn-primary:hover { background: #1a62d4; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: #fff;
+      padding: 0.75rem 1.6rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      border: 2px solid rgba(255,255,255,0.35);
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+    }
+    .stat { text-align: left; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #fff; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Hero card side */
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+    .profile-circle {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #2e7cf6, #7ab4ff);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; color: #fff; margin-bottom: 1rem;
+    }
+    .hero-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .hero-card .role { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 1.2rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+      border-radius: 100px; padding: 0.3rem 0.75rem;
+      font-size: 0.78rem; font-weight: 500;
+    }
+    .avail-badge {
+      margin-top: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      color: #6ee7b7; font-size: 0.82rem; font-weight: 500;
+    }
+    .avail-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.3);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(52,211,153,0.3); }
+      50% { box-shadow: 0 0 0 6px rgba(52,211,153,0.1); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--navy); margin-bottom: 0.75rem;
+    }
+    .section-sub { color: var(--gray); max-width: 540px; font-size: 0.97rem; margin-bottom: 3rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.6rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #7ab4ff);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(46,124,246,0.12); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .icon-blue { background: #dbeafe; }
+    .icon-purple { background: #ede9fe; }
+    .icon-green { background: #d1fae5; }
+    .icon-orange { background: #ffedd5; }
+    .service-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--navy); }
+    .service-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; margin-bottom: 1rem; }
+    .service-items { list-style: none; }
+    .service-items li {
+      font-size: 0.83rem; color: var(--gray);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .service-items li:last-child { border: none; }
+    .service-items li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+
+    /* ── WHY ME ── */
+    #why { background: var(--light); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.6rem;
+      text-align: center;
+    }
+    .why-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem; color: var(--accent); margin-bottom: 0.3rem;
+    }
+    .why-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--navy); }
+    .why-card p { font-size: 0.82rem; color: var(--gray); }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--white); }
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .tool-group h4 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .tool-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tool-pill {
+      background: var(--light); border: 1px solid var(--border);
+      color: var(--navy); padding: 0.35rem 0.85rem;
+      border-radius: 100px; font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--light); }
+    .pricing-note {
+      background: #fffbea; border: 1px solid #fcd34d;
+      border-radius: 10px; padding: 1rem 1.4rem;
+      font-size: 0.88rem; color: #92400e;
+      margin-bottom: 2.5rem; display: flex; gap: 0.6rem; align-items: flex-start;
+    }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: box-shadow 0.2s;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46,124,246,0.12);
+    }
+    .price-badge {
+      display: inline-block;
+      background: var(--accent); color: #fff;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.25rem 0.65rem;
+      border-radius: 100px; margin-bottom: 0.8rem;
+    }
+    .price-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .price-card .price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem; color: var(--navy); margin: 0.5rem 0 0.2rem;
+    }
+    .price-card .price span { font-size: 1rem; color: var(--gray); font-family: 'DM Sans', sans-serif; }
+    .price-card .price-desc { font-size: 0.83rem; color: var(--gray); margin-bottom: 1.2rem; }
+    .price-list { list-style: none; }
+    .price-list li {
+      font-size: 0.85rem; color: var(--gray);
+      padding: 0.4rem 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 0.5rem; align-items: flex-start;
+    }
+    .price-list li:last-child { border: none; }
+    .price-list li::before { content: '✓'; color: var(--accent); font-weight: 700; margin-top: 0.05rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, #0f1f38, #1a3a6b);
+      text-align: center;
+    }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-title { color: #fff; }
+    #contact .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+    .contact-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 1.4rem 2rem;
+      color: #fff; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      min-width: 200px;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+    .contact-card .c-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .contact-card .c-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+    .contact-card .c-val { font-size: 0.92rem; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); text-align: center;
+      padding: 1.5rem 5%; color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-card { display: none; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Mark John <span>·</span> Freelance</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Work →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">🎓 Open for Freelance – Helping fund graduation</div>
+      <h1>Hi, I'm Mark John.<br><em>Your reliable</em><br>remote partner.</h1>
+      <p>Computer Engineering student with 3+ years of real-world experience in tech support, admin, design, and web work. I help you get things done — fast, accurately, and affordably.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">See What I Offer</a>
+        <a href="#contact" class="btn-outline">Message Me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">90%+</div>
+          <div class="stat-label">Resolution Rate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Docs Managed</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="profile-circle">MJ</div>
+      <h3>Mark John L. Dela Cruz</h3>
+      <div class="role">CompEng Student · Calauan, Laguna PH</div>
+      <div class="tag-list">
+        <span class="tag">Virtual Assistant</span>
+        <span class="tag">Graphic Design</span>
+        <span class="tag">Tech Support</span>
+        <span class="tag">Web Tasks</span>
+        <span class="tag">CRM & Admin</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Automation</span>
+      </div>
+      <div class="avail-badge">
+        <div class="avail-dot"></div>
+        Available for small tasks & projects
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What I Can Do</div>
+    <h2 class="section-title">Services I Offer</h2>
+    <p class="section-sub">Practical, affordable help for busy individuals and small businesses — no task too small.</p>
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-icon icon-blue">🗂️</div>
+        <h3>Virtual Assistant & Admin</h3>
+        <p>Reliable day-to-day support so you can focus on what matters most.</p>
+        <ul class="service-items">
+          <li>Email & calendar management</li>
+          <li>Data entry & spreadsheet work</li>
+          <li>File organization (Google Drive)</li>
+          <li>Document formatting & templates</li>
+          <li>Research & report preparation</li>
+          <li>Task tracking & follow-ups</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon icon-purple">🎨</div>
+        <h3>Graphic Design & Content</h3>
+        <p>Eye-catching visuals for social media and digital branding using Canva.</p>
+        <ul class="service-items">
+          <li>Facebook & Instagram posts</li>
+          <li>Story & highlight covers</li>
+          <li>Flyers & promotional materials</li>
+          <li>Logo concepts (basic)</li>
+          <li>Presentation design (Slides/PPT)</li>
+          <li>Basic video editing (CapCut)</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon icon-green">💻</div>
+        <h3>Web & Tech Tasks</h3>
+        <p>Light web work and tech-related tasks from a Computer Engineering student.</p>
+        <ul class="service-items">
+          <li>Basic HTML/CSS edits</li>
+          <li>Landing page setup</li>
+          <li>Google Forms & Sheets automation</li>
+          <li>Zapier workflow setup</li>
+          <li>Website content updates</li>
+          <li>Simple troubleshooting</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon icon-orange">🎧</div>
+        <h3>Tech Support & Customer Service</h3>
+        <p>Experienced support specialist — handled Amazon & GoPro customers daily.</p>
+        <ul class="service-items">
+          <li>Customer inquiry responses</li>
+          <li>Order & account issue handling</li>
+          <li>CRM ticket documentation</li>
+          <li>Email support drafting</li>
+          <li>Basic troubleshooting guides</li>
+          <li>FAQ & knowledge base writing</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Why Work With Me</div>
+    <h2 class="section-title">What You Can Expect</h2>
+    <p class="section-sub">Real experience, not just theory — backed by actual BPO and admin work.</p>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-num">90%+</div>
+        <h4>Case Accuracy</h4>
+        <p>Maintained high resolution accuracy across 40+ daily interactions at Amazon.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">0</div>
+        <h4>Missed Deadlines</h4>
+        <p>Zero reported delays across an entire 10-person team tenure as admin specialist.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">Fast</div>
+        <h4>Turnaround</h4>
+        <p>Small tasks done within 24–48 hours. Clear communication throughout.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">100 Mbps</div>
+        <h4>Stable Connection</h4>
+        <p>PLDT Home Fiber + Smart 5G backup. Dedicated quiet workspace ready.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">Bilingual</div>
+        <h4>English & Filipino</h4>
+        <p>Fluent in English for professional communication. Filipino for local clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">Tools I Use</h2>
+    <p class="section-sub">Familiar with the tools you're already using.</p>
+    <div class="tools-grid">
+      <div class="tool-group fade-in">
+        <h4>📁 Admin & Productivity</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">Google Docs</span>
+          <span class="tool-pill">Google Sheets</span>
+          <span class="tool-pill">Google Drive</span>
+          <span class="tool-pill">Google Calendar</span>
+          <span class="tool-pill">Microsoft 365</span>
+          <span class="tool-pill">Google Slides</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <h4>🎨 Design & Content</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">Canva</span>
+          <span class="tool-pill">CapCut</span>
+          <span class="tool-pill">Adobe Express</span>
+          <span class="tool-pill">Figma (basic)</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <h4>🤖 AI & Automation</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">ChatGPT</span>
+          <span class="tool-pill">Zapier</span>
+          <span class="tool-pill">Google Apps Script</span>
+          <span class="tool-pill">Grammarly</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <h4>💬 Communication</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">Slack</span>
+          <span class="tool-pill">Zoom</span>
+          <span class="tool-pill">Google Meet</span>
+          <span class="tool-pill">Loom</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <h4>💻 Web & Dev</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">HTML & CSS</span>
+          <span class="tool-pill">JavaScript (basic)</span>
+          <span class="tool-pill">Git (basic)</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <h4>📋 CRM & Support</h4>
+        <div class="tool-pills">
+          <span class="tool-pill">Salesforce (basic)</span>
+          <span class="tool-pill">Amazon Internal Tools</span>
+          <span class="tool-pill">Concentrix CRM</span>
+          <span class="tool-pill">Airtable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-label">Rates</div>
+    <h2 class="section-title">Simple, Fair Pricing</h2>
+    <p class="section-sub">Affordable rates — perfect for individuals, small businesses, and startup projects.</p>
+
+    <div class="pricing-note">
+      <span>💛</span>
+      <span>I'm a graduating Computer Engineering student raising funds for graduation requirements. Every task you send my way goes directly toward that goal — thank you for your support!</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card fade-in">
+        <h3>Quick Task</h3>
+        <div class="price">₱50–150 <span>/ task</span></div>
+        <div class="price-desc">Simple one-off tasks done within 24 hours.</div>
+        <ul class="price-list">
+          <li>Social media graphic (1 post)</li>
+          <li>Data entry (up to 50 rows)</li>
+          <li>Document formatting</li>
+          <li>Simple research task</li>
+          <li>Email draft or template</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured fade-in">
+        <div class="price-badge">Most Popular</div>
+        <h3>Small Project</h3>
+        <div class="price">₱200–500 <span>/ project</span></div>
+        <div class="price-desc">Multi-step tasks delivered within 2–3 days.</div>
+        <ul class="price-list">
+          <li>5–10 social media graphics</li>
+          <li>Spreadsheet setup + formulas</li>
+          <li>Presentation design (10 slides)</li>
+          <li>Basic landing page edits</li>
+          <li>Zapier automation setup</li>
+          <li>Weekly VA support (part-time)</li>
+        </ul>
+      </div>
+
+      <div class="price-card fade-in">
+        <h3>Ongoing Support</h3>
+        <div class="price">₱800+ <span>/ month</span></div>
+        <div class="price-desc">Regular tasks on a recurring basis.</div>
+        <ul class="price-list">
+          <li>Weekly social media content</li>
+          <li>Admin & email management</li>
+          <li>Data entry & records upkeep</li>
+          <li>Monthly reporting</li>
+          <li>Priority turnaround</li>
+          <li>Custom scope — let's talk!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-sub">Send me a message on Facebook or reach out via any channel below. I respond fast!</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:mjcruz0319@gmail.com">
+        <div class="c-icon">📧</div>
+        <div class="c-label">Email</div>
+        <div class="c-val">mjcruz0319@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+639516363386">
+        <div class="c-icon">📱</div>
+        <div class="c-label">Phone / Viber / WhatsApp</div>
+        <div class="c-val">+63 951 636 3386</div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/dumarkjo/" target="_blank">
+        <div class="c-icon">💼</div>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-val">linkedin.com/in/dumarkjo</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Mark John L. Dela Cruz · Calauan, Laguna, Philippines · Built with care 🎓</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
